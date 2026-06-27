@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ssshhhh... ¡Un bloque especial! 💣📦</title>
+    <!-- Fuentes Pixeladas Gamer -->
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* Colores del inicio (Creeper) */
+            --creeper-green: #43a047;
+            --creeper-dark: #1b5e20;
+            --text-green: #55ff55;
+            
+            /* Colores de la sorpresa (Lucky Block) */
+            --lucky-yellow: #ffeb3b;
+            --lucky-border: #c8a30a;
+            --lucky-btn-bg: #f7e07a;
+            --lucky-pattern: rgba(0, 0, 0, 0.04);
+            --text-main: #333333;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #121212;
+            /* Fondo inicial oscuro estilo cueva de Minecraft */
+            background-image: 
+                linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)),
+                linear-gradient(to right, #1a1a1a 4px, transparent 4px),
+                linear-gradient(to bottom, #1a1a1a 4px, transparent 4px);
+            background-size: 40px 40px;
+            font-family: 'VT323', monospace;
+            font-size: 26px;
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            transition: background-color 0.5s ease;
+        }
+
+        /* Cuando se abre, el fondo cambia a un tono más cálido y suave */
+        body.open-bg {
+            background-color: #d1b48c;
+            background-image: none;
+        }
+
+        /* --- PANTALLA INICIAL: EL CREEPER MISTERIOSO --- */
+        .intro-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .creeper-block {
+            width: 140px;
+            height: 140px;
+            background-color: var(--creeper-green);
+            border: 6px solid #000;
+            box-shadow: inset -12px -12px 0px var(--creeper-dark), 0 0 25px rgba(67, 160, 71, 0.6);
+            cursor: pointer;
+            position: relative;
+            animation: float 3s ease-in-out infinite;
+            transition: transform 0.1s ease;
+        }
+
+        /* Cara del creeper con sombras CSS exactas */
+        .creeper-block::before {
+            content: "";
+            position: absolute;
+            background-color: #000;
+            width: 25px; height: 25px;
+            top: 30px; left: 25px;
+            box-shadow: 
+                65px 0 0 #000,
+                25px 35px 0 #000,
+                12px 45px 0 #000, 38px 45px 0 #000,
+                12px 65px 0 #000, 38px 65px 0 #000;
+        }
+
+        .creeper-block:hover {
+            transform: scale(1.05);
+            background-color: #4caf50;
+        }
+
+        .click-text {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.7rem;
+            color: var(--text-green);
+            text-shadow: 2px 2px 0px #000;
+            animation: pulse 1.5s infinite;
+        }
+
+        /* --- PANTALLA DE SORPRESA: EL LUCKY BLOCK COLORIDO --- */
+        .main-container {
+            display: none; /* Oculto al principio */
+            width: 90%;
+            max-width: 550px;
+            flex-direction: column;
+            gap: 20px;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        /* Banner de título superior */
+        .title-banner {
+            background-color: #6a4f36;
+            border-radius: 15px;
+            border: 4px solid #4d392a;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            padding: 12px;
+        }
+
+        .title-banner h1 {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 1.1rem;
+            color: #d1b48c;
+            text-shadow: 2px 2px 0px #000;
+            margin: 0;
+        }
+
+        /* Tarjeta Amarilla de Lucky Block */
+        .lucky-block-card {
+            background-color: var(--lucky-yellow);
+            border-radius: 20px;
+            border: 8px solid var(--lucky-border);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+            position: relative;
+            padding: 30px;
+            text-align: center;
+            color: var(--text-main);
+        }
+
+        /* Rayas diagonales clásicas del bloque */
+        .lucky-block-card::after {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: linear-gradient(135deg, var(--lucky-pattern) 25%, transparent 25%, transparent 50%, var(--lucky-pattern) 50%, var(--lucky-pattern) 75%, transparent 75%, transparent);
+            background-size: 24px 24px;
+            border-radius: 12px;
+            pointer-events: none;
+        }
+
+        /* Fila de íconos */
+        .icons-row {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            font-size: 1.6rem;
+        }
+
+        /* Cuadro de texto flotante y bonito */
+        .message-box {
+            background-color: rgba(255, 255, 255, 0.45);
+            border-radius: 15px;
+            border: 3px dashed var(--lucky-border);
+            padding: 20px;
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+
+        .message-box h2 {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 1.2rem;
+            color: #2e2e2e;
+            margin: 0 0 15px 0;
+        }
+
+        .message-box p {
+            font-size: 1.3rem;
+            margin: 0 0 10px 0;
+            color: #444;
+        }
+        
+        .message-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Etiqueta / Badge de diamante */
+        .mc-block-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: #3e3121;
+            color: #d1b48c;
+            border-radius: 20px;
+            padding: 8px 20px;
+            font-size: 1.05rem;
+            border: 3px solid #281c12;
+            margin-bottom: 25px;
+        }
+
+        /* Contenedor y Botones 3D de música */
+        .songs-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+
+        .song-button {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background-color: var(--lucky-btn-bg);
+            border: 4px solid var(--lucky-border);
+            color: #444;
+            text-decoration: none;
+            font-size: 1.2rem;
+            padding: 12px 22px;
+            border-radius: 15px;
+            box-shadow: 0 5px 0px #b08f05;
+            transition: all 0.1s ease;
+        }
+
+        .song-button:hover {
+            background-color: #fff1b3;
+            transform: translateY(-2px);
+            box-shadow: 0 7px 0px #b08f05;
+        }
+
+        .song-button:active {
+            transform: translateY(5px);
+            box-shadow: 0 0px 0px #b08f05;
+        }
+
+        .click-hint {
+            display: inline-block;
+            color: #7c6206;
+            font-size: 0.85rem;
+            margin-top: 15px;
+        }
+
+        /* Banner de cierre inferior */
+        .dedication-banner {
+            background-color: #6a4f36;
+            border-radius: 15px;
+            border: 4px solid #4d392a;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+            text-align: center;
+            padding: 15px;
+        }
+
+        .dedication-banner p {
+            margin: 0;
+            color: #d1b48c;
+            font-size: 1.2rem;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.75rem;
+            text-shadow: 2px 2px 0px #000;
+        }
+
+        /* Animaciones y efectos */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PASO 1: El Creeper misterioso del inicio -->
+    <div class="intro-wrapper" id="intro-screen">
+        <div class="creeper-block" onclick="abrirSorpresa()"></div>
+        <div class="click-text">Ssshhhh... ¡DA CLICK AQUÍ!</div>
+    </div>
+
+    <!-- PASO 2: El diseño colorido estilo Lucky Block que se revela después -->
+    <div class="main-container" id="lucky-screen">
+
+        <!-- Banner de título -->
+        <div class="title-banner">
+            <span>⛏️</span>
+            <h1>LUCKY BLOCK</h1>
+            <span>⛏️</span>
+        </div>
+
+        <!-- Tarjeta del bloque de la suerte -->
+        <div class="lucky-block-card">
+            
+            <!-- Fila de iconos bonitos de Mario y suerte -->
+            <div class="icons-row">
+                <span>🍄</span>
+                <span>⭐</span>
+                <span>🧱</span>
+                <span>🍀</span>
+            </div>
+
+            <!-- El mensaje emotivo y bonito -->
+            <div class="message-box">
+                <h2>💛 TE QUIERO COMO NO IMAGINAS 💛</h2>
+                <p>Eres alguien sumamente importante para mí. Desde que entraste a mi mundo, todo se volvió mucho más brillante, feliz y lleno de color.</p>
+                <p>Tienes unos ojos bonitos y una sonrisa por igual, puedes contar conmigo siempre, eso tambien recuerdalo mi vida bella. Deseo con mi ser seguir conociendote mi Francisco✨</p>
+                 <p>Se que quizas aun nos estamos conociendo, pero queria decirte y dejarte en claro que para mi eres alguien que admiro y respeto, me gustas mucho y me encantas, eres mi nuevo mundo de minecraft fav ajasjss ni le se pero se que a ti si te gusta.✨</p>
+              <p>Espero te guste esta paginita que hice con todo mi amor, te quiero mi chiquillo preciosote✨</p>
+                </div>
+
+            <!-- Insignia destacada -->
+            <div class="mc-block-badge">
+                <span>💎</span> eres mi bloque de diamante <span>💎</span>
+            </div>
+
+            <!-- Botones redondeados con relieve 3D para la música -->
+            <div class="songs-container">
+                <a href="https://youtu.be/ZeOJ98mSOuE?si=CJTMAxzbFsrgShV7" target="_blank" class="song-button">
+                    🎵 Canción 1
+                </a>
+                <a href="https://www.youtube.com/watch?v=Z9ZcbaLoY-U&list=RDZ9ZcbaLoY-U&start_radio=1" target="_blank" class="song-button">
+                    🎶 Canción 2
+                </a>
+            </div>
+
+            <div class="click-hint">⬆️ click para escuchar ⬆️</div>
+        </div>
+
+        <!-- Dedicatoria final -->
+        <div class="dedication-banner">
+            <p>💖 Eres mi lucky block favorito. ¡TE QUIERO TE QUIERO TE QUIEROOOO!🍄</p>
+        </div>
+
+    </div>
+
+    <script>
+        function abrirSorpresa() {
+            // 1. Oculta la pantalla del Creeper
+            document.getElementById('intro-screen').style.display = 'none';
+            
+            // 2. Cambia el fondo general a los tonos suaves del segundo diseño
+            document.body.classList.add('open-bg');
+            
+            // 3. Muestra toda la interfaz colorida con el mensaje
+            const pantallaSorpresa = document.getElementById('lucky-screen');
+            pantallaSorpresa.style.display = 'flex';
+        }
+    </script>
+
+</body>
+</html>
